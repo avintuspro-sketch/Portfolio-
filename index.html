@@ -302,7 +302,7 @@ x.lineWidth=WID[cl]*.6+.4;x.strokeStyle=pass?'rgba(255,255,255,'+(.92*f)+')':'rg
 x.fillStyle='rgba(8,22,28,'+(.7*f)+')';x.beginPath();x.arc(h.x,h.y,3.2,0,6.283);x.fill();
 }
 function frame(now){x.clearRect(0,0,W,H);hits=hits.filter(function(h){return now-h.t0<DUR});hits.forEach(function(h){draw(h,now)});raf=hits.length?requestAnimationFrame(frame):0}
-addEventListener('pointerdown',function(e){hits.push(build(e.clientX,e.clientY));if(hits.length>4)hits.shift();if(!raf)raf=requestAnimationFrame(frame)},{passive:true});
+addEventListener('pointerdown',function(e){if(location.hash==='#avintus')return;hits.push(build(e.clientX,e.clientY));if(hits.length>4)hits.shift();if(!raf)raf=requestAnimationFrame(frame)},{passive:true});
 })();
 </script>
 <script>
