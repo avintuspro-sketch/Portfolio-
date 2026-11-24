@@ -239,7 +239,7 @@ function startPublic(){
 function startAdmin(){
  document.title='Admin';document.querySelector('meta[name=robots]').content='noindex,nofollow';
  document.body.appendChild(el('div',{id:'toast',role:'status'}));
- if(ok()){sb=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);sb.auth.getSession().then(function(r){r.data.session?load():login()})}
+ if(ok()){try{Object.keys(localStorage).forEach(function(k){if(/^sb-.*-auth-token/.test(k))localStorage.removeItem(k)})}catch(e){}sb=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}});login()}
  else box([el('h2',{text:'Configuration manquante'}),el('p',{'class':'sub',text:'Renseigne ton URL et ta clé Supabase au début du fichier index.html.'})]);
 }
 addEventListener('hashchange',function(){if((location.hash==='#avintus')!==wasAdmin)location.reload()});
